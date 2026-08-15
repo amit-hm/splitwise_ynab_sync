@@ -36,9 +36,10 @@ class ynab_splitwise_transfer():
                 # don't import deleted expenses OR repeat transactions (to avoid duplicates)
                 if expense['deleted_time'] or expense['repeat']:
                     continue
+                formatted_date = datetime.fromisoformat(expense['date'].replace("Z", "+00:00")).strftime("%Y-%m-%d")
                 transaction = {
                                 "account_id": self.ynab_account_id,
-                                "date":expense['date'],
+                                "date":formatted_date,
                                 "amount":-int(expense['owed']*1000),
                                 "memo":" ".join([expense['description'].strip() ,"with", combine_names(expense['users'])]),
                                 "cleared": "cleared"
