@@ -16,6 +16,8 @@ class YNABClient:
     def _make_request(self, method, endpoint, params=None, data=None):
         url = f"{self.BASE_URL}/{endpoint}"
         response = requests.request(method, url, headers=self.headers, params=params, json=data)
+        if not response.ok:
+            print(response.status_code, response.text)
         response.raise_for_status()  # Raise an exception for HTTP errors
         return response.json()
 
